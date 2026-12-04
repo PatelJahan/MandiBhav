@@ -1,0 +1,1189 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>MandiBhav – Log in</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #faf6ee;
+        --card: #fffdf8;
+        --forest: #14532d;
+        --terra: #b4472b;
+        --mustard: #e9b949;
+        --text: #1f2a1c;
+        --muted: #5b6554;
+        --line: #d9cdb2;
+        --err: #a5281b;
+        --r: 12px;
+        box-sizing: border-box;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: inherit;
+      }
+
+      html,
+      body {
+        height: 100%;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font:
+          400 16px/1.5 "DM Sans",
+          system-ui,
+          sans-serif;
+      }
+
+      h1,
+      h2 {
+        font-family: "Fraunces", Georgia, serif;
+        font-weight: 600;
+        margin: 0;
+      }
+
+      .wrap {
+        min-height: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+
+      .side {
+        background: var(--forest);
+        color: #fff;
+        padding: 44px 48px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 28px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .logo {
+        font:
+          700 26px "Fraunces",
+          Georgia,
+          serif;
+      }
+
+      .side h1 {
+        font-size: clamp(32px, 4.4vw, 52px);
+        line-height: 1.1;
+        margin: 0 0 14px;
+        max-width: 460px;
+      }
+
+      .side h1 em {
+        color: var(--mustard);
+      }
+
+      .side p {
+        margin: 0;
+        color: #dde9d6;
+        max-width: 420px;
+        font-size: 17px;
+      }
+
+      .pts {
+        list-style: none;
+        margin: 26px 0 0;
+        padding: 0;
+        display: grid;
+        gap: 12px;
+        max-width: 420px;
+      }
+
+      .pts li {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        color: #f3f7ef;
+      }
+
+      .pts span {
+        flex: 0 0 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.14);
+        display: grid;
+        place-items: center;
+        font-size: 18px;
+      }
+
+      .emo {
+        font-size: 30px;
+        letter-spacing: 10px;
+      }
+
+      .demo-note {
+        font-size: 13px;
+        color: #dde9d6;
+      }
+
+      .main {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 32px 20px;
+      }
+
+      .card {
+        width: 100%;
+        max-width: 430px;
+      }
+
+      .card h2 {
+        font-size: 32px;
+        margin-bottom: 4px;
+      }
+
+      .sub {
+        margin: 0 0 20px;
+        color: var(--muted);
+      }
+
+      .f {
+        margin-bottom: 16px;
+      }
+
+      label {
+        display: block;
+        font-size: 14px;
+        font-weight: 700;
+        margin-bottom: 5px;
+      }
+
+      input[type="text"],
+      input[type="email"],
+      input[type="tel"],
+      input[type="password"],
+      select {
+        width: 100%;
+        min-height: 48px;
+        padding: 10px 12px;
+        border: 1.5px solid var(--line);
+        border-radius: 10px;
+        background: #fff;
+        color: var(--text);
+        font:
+          400 16px "DM Sans",
+          sans-serif;
+      }
+
+      input[aria-invalid="true"],
+      select[aria-invalid="true"] {
+        border-color: var(--err);
+      }
+
+      :focus-visible {
+        outline: 3px solid #2563eb;
+        outline-offset: 2px;
+      }
+
+      .pw {
+        position: relative;
+      }
+
+      .pw input {
+        padding-right: 78px;
+      }
+
+      .pw button {
+        position: absolute;
+        right: 6px;
+        top: 6px;
+        min-height: 36px;
+        padding: 0 12px;
+        border: 0;
+        background: #efe7d4;
+        border-radius: 8px;
+        font:
+          700 13px "DM Sans",
+          sans-serif;
+        color: var(--text);
+        cursor: pointer;
+      }
+
+      .err {
+        display: none;
+        color: var(--err);
+        font-size: 14px;
+        margin-top: 5px;
+        font-weight: 500;
+      }
+
+      .err.on {
+        display: block;
+      }
+
+      .row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin: 2px 0 18px;
+        font-size: 15px;
+      }
+
+      .chk {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 500;
+        margin: 0;
+      }
+
+      .chk input {
+        width: 20px;
+        height: 20px;
+        accent-color: var(--forest);
+      }
+
+      a {
+        color: var(--forest);
+        font-weight: 700;
+      }
+
+      .btn {
+        width: 100%;
+        min-height: 50px;
+        border: 2px solid var(--forest);
+        background: var(--forest);
+        color: #fff;
+        border-radius: 10px;
+        font:
+          700 16px "DM Sans",
+          sans-serif;
+        cursor: pointer;
+      }
+
+      .btn:disabled {
+        opacity: 0.65;
+        cursor: wait;
+      }
+
+      .btn.ghost {
+        background: transparent;
+        color: var(--forest);
+        margin-top: 10px;
+      }
+
+      .or {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: var(--muted);
+        font-size: 14px;
+        margin: 16px 0 6px;
+      }
+
+      .or::before,
+      .or::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--line);
+      }
+
+      .alert {
+        display: none;
+        border-radius: var(--r);
+        padding: 11px 14px;
+        font-size: 15px;
+        margin-bottom: 16px;
+        background: #fbe4df;
+        color: #7a1e12;
+        border: 1px solid #e8b3a9;
+      }
+
+      .alert.on {
+        display: block;
+      }
+
+      .alert.success {
+        background: #eaf3e0;
+        color: #14532d;
+        border-color: #b9cdb0;
+      }
+
+      .foot {
+        text-align: center;
+        margin-top: 22px;
+        color: var(--muted);
+        font-size: 15px;
+      }
+
+      .ok {
+        text-align: center;
+        display: none;
+      }
+
+      .ok .big {
+        font-size: 56px;
+      }
+
+      .ok h2 {
+        margin: 8px 0;
+      }
+
+      .small {
+        font-size: 12px;
+        color: var(--muted);
+        text-align: center;
+        margin-top: 18px;
+      }
+
+      @media (max-width: 860px) {
+        .wrap {
+          grid-template-columns: 1fr;
+        }
+
+        .side {
+          padding: 26px 22px;
+          gap: 14px;
+        }
+
+        .side h1 {
+          font-size: 30px;
+          margin-bottom: 6px;
+        }
+
+        .pts,
+        .emo {
+          display: none;
+        }
+
+        .main {
+          padding: 26px 16px 40px;
+          align-items: flex-start;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="wrap">
+      <aside class="side">
+        <div class="logo">🌾 MandiBhav</div>
+        <div>
+          <h1>Welcome back to the <em>mandi board.</em></h1>
+          <p>
+            Log in to compare reported crop prices across mandis, sort them and
+            check when each price was reported.
+          </p>
+          <ul class="pts">
+            <li>
+              <span aria-hidden="true">🔍</span>
+              <div>
+                <b>Compare in seconds</b><br />Pick a crop and see every mandi
+                side by side.
+              </div>
+            </li>
+            <li>
+              <span aria-hidden="true">📅</span>
+              <div>
+                <b>Check the date</b><br />Every price shows when it was
+                reported.
+              </div>
+            </li>
+            <li>
+              <span aria-hidden="true">📍</span>
+              <div>
+                <b>Filter by location</b><br />Narrow mandis by state and see
+                where each price is reported.
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <div class="emo" aria-hidden="true">🍅🧅🥔🌾</div>
+          <div class="demo-note">
+            Demonstration data only. These prices are not live market rates.
+          </div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <div class="card">
+          <!-- 1. LOGIN VIEW -->
+          <div id="formView">
+            <h2>Log in</h2>
+            <p class="sub">Enter your email or mobile number and password.</p>
+            <div class="alert" id="alert" role="alert"></div>
+            <form id="f" novalidate>
+              <div class="f">
+                <label for="id">Email or mobile number</label>
+                <input
+                  type="text"
+                  id="id"
+                  autocomplete="username"
+                  inputmode="email"
+                  placeholder="you@example.com or 9876543210"
+                  aria-describedby="idE"
+                />
+                <div class="err" id="idE"></div>
+              </div>
+              <div class="f">
+                <label for="pw">Password</label>
+                <div class="pw">
+                  <input
+                    type="password"
+                    id="pw"
+                    autocomplete="current-password"
+                    placeholder="Enter your password"
+                    aria-describedby="pwE"
+                  /><button
+                    type="button"
+                    id="tg"
+                    aria-pressed="false"
+                    aria-controls="pw"
+                  >
+                    Show
+                  </button>
+                </div>
+                <div class="err" id="pwE"></div>
+              </div>
+              <div class="row">
+                <label class="chk" for="rm"
+                  ><input type="checkbox" id="rm" /> Remember my email</label
+                ><a href="#forgot" id="fg">Forgot password?</a>
+              </div>
+              <button class="btn" id="loginBtn" type="submit">Log in</button>
+            </form>
+            <div class="or">or</div>
+            <button class="btn ghost" id="guest" type="button">
+              Continue as guest to view demo data
+            </button>
+            <p class="foot">
+              New to MandiBhav? <a href="#signup" id="su">Create an account</a>
+            </p>
+          </div>
+
+          <!-- 2. SIGN UP VIEW -->
+          <div id="signupView" style="display: none">
+            <h2>Create account</h2>
+            <p class="sub">Choose your role and enter your details.</p>
+            <div class="alert" id="suAlert" role="alert"></div>
+            <form id="suForm" novalidate>
+              <div class="f">
+                <label for="suName">Full name</label>
+                <input
+                  type="text"
+                  id="suName"
+                  autocomplete="name"
+                  placeholder="e.g. Ramesh Patel"
+                  aria-describedby="suNameE"
+                />
+                <div class="err" id="suNameE"></div>
+              </div>
+              <div class="f">
+                <label for="suRole">I am a</label>
+                <select id="suRole" aria-describedby="suRoleE">
+                  <option value="Farmer">Farmer</option>
+                  <option value="FPO Coordinator">FPO Coordinator</option>
+                  <option value="Agri-commodity Trader">
+                    Agri-commodity Trader
+                  </option>
+                </select>
+                <div class="err" id="suRoleE"></div>
+              </div>
+              <div class="f">
+                <label for="suEmail">Email address</label>
+                <input
+                  type="email"
+                  id="suEmail"
+                  autocomplete="email"
+                  placeholder="you@example.com"
+                  aria-describedby="suEmailE"
+                />
+                <div class="err" id="suEmailE"></div>
+              </div>
+              <div class="f">
+                <label for="suPhone">Mobile number</label>
+                <input
+                  type="tel"
+                  id="suPhone"
+                  autocomplete="tel"
+                  inputmode="numeric"
+                  placeholder="9876543210"
+                  aria-describedby="suPhoneE"
+                />
+                <div class="err" id="suPhoneE"></div>
+              </div>
+              <div class="f">
+                <label for="suPw">Password</label>
+                <div class="pw">
+                  <input
+                    type="password"
+                    id="suPw"
+                    autocomplete="new-password"
+                    placeholder="At least 6 characters"
+                    aria-describedby="suPwE"
+                  /><button
+                    type="button"
+                    id="suTg1"
+                    aria-pressed="false"
+                    aria-controls="suPw"
+                  >
+                    Show
+                  </button>
+                </div>
+                <div class="err" id="suPwE"></div>
+              </div>
+              <div class="f">
+                <label for="suPw2">Confirm password</label>
+                <div class="pw">
+                  <input
+                    type="password"
+                    id="suPw2"
+                    autocomplete="new-password"
+                    placeholder="Re-enter your password"
+                    aria-describedby="suPw2E"
+                  /><button
+                    type="button"
+                    id="suTg2"
+                    aria-pressed="false"
+                    aria-controls="suPw2"
+                  >
+                    Show
+                  </button>
+                </div>
+                <div class="err" id="suPw2E"></div>
+              </div>
+              <button class="btn" id="suBtn" type="submit">
+                Create account
+              </button>
+            </form>
+            <p class="foot">
+              Already have an account?
+              <a href="#login" id="toLoginFromSu">Log in</a>
+            </p>
+          </div>
+
+          <!-- 3. FORGOT PASSWORD VIEW -->
+          <div id="forgotView" style="display: none">
+            <h2>Forgot password</h2>
+            <p class="sub">
+              Enter your registered email address and we will send a reset link.
+            </p>
+            <div class="alert" id="fgAlert" role="alert"></div>
+            <form id="fgForm" novalidate>
+              <div class="f">
+                <label for="fgEmail">Email address</label>
+                <input
+                  type="email"
+                  id="fgEmail"
+                  autocomplete="email"
+                  placeholder="you@example.com"
+                  aria-describedby="fgEmailE"
+                />
+                <div class="err" id="fgEmailE"></div>
+              </div>
+              <button class="btn" id="fgBtn" type="submit">
+                Send reset link
+              </button>
+            </form>
+            <p class="foot">
+              Remembered your password?
+              <a href="#login" id="toLoginFromFg">Back to log in</a>
+            </p>
+          </div>
+
+          <!-- 4. RESET PASSWORD VIEW (via email recovery link) -->
+          <div id="resetView" style="display: none">
+            <h2>Set new password</h2>
+            <p class="sub">
+              Enter a new password for your MandiBhav account.
+            </p>
+            <div class="alert" id="rpAlert" role="alert"></div>
+            <form id="rpForm" novalidate>
+              <div class="f">
+                <label for="rpPw">New password</label>
+                <div class="pw">
+                  <input
+                    type="password"
+                    id="rpPw"
+                    autocomplete="new-password"
+                    placeholder="At least 6 characters"
+                    aria-describedby="rpPwE"
+                  /><button
+                    type="button"
+                    id="rpTg1"
+                    aria-pressed="false"
+                    aria-controls="rpPw"
+                  >
+                    Show
+                  </button>
+                </div>
+                <div class="err" id="rpPwE"></div>
+              </div>
+              <div class="f">
+                <label for="rpPw2">Confirm new password</label>
+                <div class="pw">
+                  <input
+                    type="password"
+                    id="rpPw2"
+                    autocomplete="new-password"
+                    placeholder="Re-enter new password"
+                    aria-describedby="rpPw2E"
+                  /><button
+                    type="button"
+                    id="rpTg2"
+                    aria-pressed="false"
+                    aria-controls="rpPw2"
+                  >
+                    Show
+                  </button>
+                </div>
+                <div class="err" id="rpPw2E"></div>
+              </div>
+              <button class="btn" id="rpBtn" type="submit">
+                Update password
+              </button>
+            </form>
+            <p class="foot">
+              <a href="#login" id="toLoginFromRp">Back to log in</a>
+            </p>
+          </div>
+
+          <!-- 5. AUTHENTICATED VIEW -->
+          <div class="ok" id="okView" role="status">
+            <div class="big" aria-hidden="true">🌾</div>
+            <h2 id="okT"></h2>
+            <p class="sub" id="okS"></p>
+            <button class="btn" id="go" type="button">Go to dashboard →</button>
+            <button class="btn ghost" id="out" type="button">Log out</button>
+          </div>
+          <p class="small" id="msg" aria-live="polite">&nbsp;</p>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      (function () {
+        const $ = (id) => document.getElementById(id);
+        const VIEWS = ["formView", "signupView", "forgotView", "resetView", "okView"];
+
+        window.MandiViews = {
+          switchView(viewId) {
+            VIEWS.forEach((v) => {
+              const el = $(v);
+              if (el) el.style.display = v === viewId ? "block" : "none";
+            });
+            ["alert", "suAlert", "fgAlert", "rpAlert"].forEach((id) => {
+              const el = $(id);
+              if (el) {
+                el.textContent = "";
+                el.classList.remove("on", "success");
+              }
+            });
+            const msgEl = $("msg");
+            if (msgEl) msgEl.textContent = "\u00a0";
+          },
+        };
+
+        function bindToggle(btnId, inputId) {
+          const btn = $(btnId);
+          const inp = $(inputId);
+          if (!btn || !inp) return;
+          btn.addEventListener("click", () => {
+            const show = inp.type === "password";
+            inp.type = show ? "text" : "password";
+            btn.textContent = show ? "Hide" : "Show";
+            btn.setAttribute("aria-pressed", show);
+          });
+        }
+
+        bindToggle("tg", "pw");
+        bindToggle("suTg1", "suPw");
+        bindToggle("suTg2", "suPw2");
+        bindToggle("rpTg1", "rpPw");
+        bindToggle("rpTg2", "rpPw2");
+
+        function openSignup(e) {
+          if (e) e.preventDefault();
+          window.MandiViews.switchView("signupView");
+          if (window.location.hash !== "#signup") {
+            history.replaceState(null, "", "#signup");
+          }
+          const card = document.querySelector(".card");
+          if (card && card.scrollIntoView) {
+            card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          }
+          if ($("suName")) $("suName").focus();
+        }
+
+        function openForgot(e) {
+          if (e) e.preventDefault();
+          const cur = ($("id") && $("id").value.trim()) || "";
+          if (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(cur) && $("fgEmail")) {
+            $("fgEmail").value = cur;
+          }
+          window.MandiViews.switchView("forgotView");
+          if (window.location.hash !== "#forgot") {
+            history.replaceState(null, "", "#forgot");
+          }
+          if ($("fgEmail")) $("fgEmail").focus();
+        }
+
+        function openLogin(e) {
+          if (e) e.preventDefault();
+          window.MandiViews.switchView("formView");
+          if (window.location.hash && !window.location.hash.includes("access_token")) {
+            history.replaceState(null, "", window.location.pathname + window.location.search);
+          }
+          if ($("id")) $("id").focus();
+        }
+
+        if ($("su")) $("su").addEventListener("click", openSignup);
+        if ($("fg")) $("fg").addEventListener("click", openForgot);
+        if ($("toLoginFromSu")) $("toLoginFromSu").addEventListener("click", openLogin);
+        if ($("toLoginFromFg")) $("toLoginFromFg").addEventListener("click", openLogin);
+        if ($("toLoginFromRp")) $("toLoginFromRp").addEventListener("click", openLogin);
+
+        function applyUrlRoute() {
+          const params = new URLSearchParams(window.location.search);
+          const hash = window.location.hash || "";
+          if (params.get("mode") === "reset" || hash.includes("type=recovery")) {
+            window.MandiViews.switchView("resetView");
+            if ($("rpPw")) $("rpPw").focus();
+            return true;
+          }
+          if (params.get("mode") === "signup" || hash === "#signup") {
+            window.MandiViews.switchView("signupView");
+            if ($("suName")) $("suName").focus();
+            return true;
+          }
+          if (params.get("mode") === "forgot" || hash === "#forgot") {
+            window.MandiViews.switchView("forgotView");
+            if ($("fgEmail")) $("fgEmail").focus();
+            return true;
+          }
+          return false;
+        }
+
+        applyUrlRoute();
+        window.addEventListener("hashchange", applyUrlRoute);
+      })();
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="supabase-client.js" defer></script>
+    <script defer>
+      window.addEventListener("DOMContentLoaded", () => {
+      const $ = (id) => document.getElementById(id);
+      const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+      const phoneRe = /^[6-9]\d{9}$/;
+
+      function normalizePhone(raw) {
+        const d = raw.replace(/[\s\-()]/g, "");
+        if (d.startsWith("+91") && d.length === 13) return d.slice(3);
+        if (d.startsWith("91") && d.length === 12) return d.slice(2);
+        if (d.startsWith("0") && d.length === 11) return d.slice(1);
+        return d;
+      }
+
+      function note(t) {
+        $("msg").textContent = t || "\u00a0";
+      }
+
+      function setErr(inp, box, m) {
+        box.textContent = m || "";
+        box.classList.toggle("on", !!m);
+        inp.setAttribute("aria-invalid", m ? "true" : "false");
+      }
+
+      function setAlert(el, msg, isSuccess) {
+        if (!msg) {
+          el.textContent = "";
+          el.classList.remove("on", "success");
+          return;
+        }
+        el.textContent = msg;
+        el.classList.toggle("success", !!isSuccess);
+        el.classList.add("on");
+      }
+
+      function switchView(viewId) {
+        window.MandiViews.switchView(viewId);
+      }
+
+      function showOk(title, sub) {
+        switchView("okView");
+        $("okT").textContent = title;
+        $("okS").textContent = sub;
+        $("go").focus();
+      }
+
+      // Remember Me (email/mobile ONLY, never password)
+      const remembered = MandiAuth.getRememberedIdentifier();
+      if (remembered) {
+        $("id").value = remembered;
+        $("rm").checked = true;
+      }
+
+      // Clear inline errors on input
+      $("id").oninput = () => setErr($("id"), $("idE"), "");
+      $("pw").oninput = () => setErr($("pw"), $("pwE"), "");
+      $("suName").oninput = () => setErr($("suName"), $("suNameE"), "");
+      $("suEmail").oninput = () => setErr($("suEmail"), $("suEmailE"), "");
+      $("suPhone").oninput = () => setErr($("suPhone"), $("suPhoneE"), "");
+      $("suPw").oninput = () => setErr($("suPw"), $("suPwE"), "");
+      $("suPw2").oninput = () => setErr($("suPw2"), $("suPw2E"), "");
+      $("fgEmail").oninput = () => setErr($("fgEmail"), $("fgEmailE"), "");
+      $("rpPw").oninput = () => setErr($("rpPw"), $("rpPwE"), "");
+      $("rpPw2").oninput = () => setErr($("rpPw2"), $("rpPw2E"), "");
+
+      // 1. REAL LOGIN
+      $("f").onsubmit = async (e) => {
+        e.preventDefault();
+        const id = $("id").value.trim();
+        const pw = $("pw").value;
+        let bad = null;
+        setAlert($("alert"), "");
+
+        let m = "";
+        if (!id) m = "Enter your email or mobile number.";
+        else if (!emailRe.test(id) && !phoneRe.test(normalizePhone(id))) {
+          m = "Enter a valid email or a 10-digit mobile number.";
+        }
+        setErr($("id"), $("idE"), m);
+        if (m) bad = $("id");
+
+        m = "";
+        if (!pw) m = "Enter your password.";
+        else if (pw.length < 6) m = "Password must be at least 6 characters.";
+        setErr($("pw"), $("pwE"), m);
+        if (m && !bad) bad = $("pw");
+
+        if (bad) {
+          bad.focus();
+          return;
+        }
+
+        const btn = $("loginBtn");
+        btn.disabled = true;
+        btn.textContent = "Logging in…";
+
+        try {
+          const data = await MandiAuth.callAuthApi({
+            action: "login",
+            identifier: id,
+            password: pw,
+          });
+
+          const sb = MandiAuth.getClient();
+          const { error: sessErr } = await sb.auth.setSession({
+            access_token: data.session.access_token,
+            refresh_token: data.session.refresh_token,
+          });
+          if (sessErr) throw sessErr;
+
+          MandiAuth.exitGuestMode();
+          MandiAuth.setRememberedIdentifier(id, $("rm").checked);
+
+          const name = (data.profile && data.profile.full_name) || id;
+          const role = (data.profile && data.profile.role) || "Farmer";
+          note("Signed in as " + name + " (" + role + "). Redirecting…");
+          window.location.href = "index.html";
+        } catch (err) {
+          setAlert(
+            $("alert"),
+            err.message || "Email/mobile or password is incorrect.",
+          );
+          $("pw").focus();
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Log in";
+        }
+      };
+
+      // 2. REAL REGISTRATION (SIGN UP)
+      $("suForm").onsubmit = async (e) => {
+        e.preventDefault();
+        const fullName = $("suName").value.trim();
+        const role = $("suRole").value;
+        const email = $("suEmail").value.trim().toLowerCase();
+        const phoneRaw = $("suPhone").value.trim();
+        const phone = normalizePhone(phoneRaw);
+        const pw = $("suPw").value;
+        const pw2 = $("suPw2").value;
+
+        setAlert($("suAlert"), "");
+        let bad = null;
+
+        let m = "";
+        if (!fullName || fullName.length < 2) {
+          m = "Enter your full name (at least 2 characters).";
+        }
+        setErr($("suName"), $("suNameE"), m);
+        if (m) bad = $("suName");
+
+        m = "";
+        if (!email) m = "Enter your email address.";
+        else if (!emailRe.test(email)) m = "Enter a valid email address.";
+        setErr($("suEmail"), $("suEmailE"), m);
+        if (m && !bad) bad = $("suEmail");
+
+        m = "";
+        if (!phoneRaw) m = "Enter your 10-digit mobile number.";
+        else if (!phoneRe.test(phone)) {
+          m = "Enter a valid 10-digit Indian mobile number starting with 6–9.";
+        }
+        setErr($("suPhone"), $("suPhoneE"), m);
+        if (m && !bad) bad = $("suPhone");
+
+        m = "";
+        if (!pw) m = "Create a password.";
+        else if (pw.length < 6) m = "Password must be at least 6 characters.";
+        else if (!pw.trim()) m = "Password cannot be only spaces.";
+        setErr($("suPw"), $("suPwE"), m);
+        if (m && !bad) bad = $("suPw");
+
+        m = "";
+        if (!pw2) m = "Please confirm your password.";
+        else if (pw && pw !== pw2) m = "Passwords do not match.";
+        setErr($("suPw2"), $("suPw2E"), m);
+        if (m && !bad) bad = $("suPw2");
+
+        if (bad) {
+          bad.focus();
+          return;
+        }
+
+        const btn = $("suBtn");
+        btn.disabled = true;
+        btn.textContent = "Creating account…";
+
+        try {
+          const data = await MandiAuth.callAuthApi({
+            action: "signup",
+            fullName,
+            email,
+            mobileNumber: phone,
+            password: pw,
+            confirmPassword: pw2,
+            role,
+          });
+
+          if (data.session) {
+            const sb = MandiAuth.getClient();
+            const { error: sessErr } = await sb.auth.setSession({
+              access_token: data.session.access_token,
+              refresh_token: data.session.refresh_token,
+            });
+            if (sessErr) throw sessErr;
+
+            MandiAuth.exitGuestMode();
+            MandiAuth.setRememberedIdentifier(email, true);
+            note("Account created! Redirecting to dashboard…");
+            window.location.href = "index.html";
+            return;
+          }
+
+          switchView("formView");
+          $("id").value = email;
+          setAlert(
+            $("alert"),
+            data.message || "Account created! You can now log in.",
+            true,
+          );
+        } catch (err) {
+          setAlert($("suAlert"), err.message || "Could not create account.");
+          if (err.field === "email") {
+            setErr($("suEmail"), $("suEmailE"), err.message);
+            $("suEmail").focus();
+          } else if (err.field === "mobileNumber") {
+            setErr($("suPhone"), $("suPhoneE"), err.message);
+            $("suPhone").focus();
+          }
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Create account";
+        }
+      };
+
+      // 3. FORGOT PASSWORD
+      $("fgForm").onsubmit = async (e) => {
+        e.preventDefault();
+        const email = $("fgEmail").value.trim().toLowerCase();
+        setAlert($("fgAlert"), "");
+
+        let m = "";
+        if (!email) m = "Enter your registered email address.";
+        else if (!emailRe.test(email)) m = "Enter a valid email address.";
+        setErr($("fgEmail"), $("fgEmailE"), m);
+        if (m) {
+          $("fgEmail").focus();
+          return;
+        }
+
+        const btn = $("fgBtn");
+        btn.disabled = true;
+        btn.textContent = "Sending link…";
+
+        try {
+          const redirectTo =
+            window.location.origin +
+            window.location.pathname +
+            "?mode=reset";
+          const data = await MandiAuth.callAuthApi({
+            action: "forgot-password",
+            email,
+            redirectTo,
+          });
+          setAlert(
+            $("fgAlert"),
+            data.message ||
+              "Password reset link sent. Check your email inbox.",
+            true,
+          );
+        } catch (err) {
+          setAlert(
+            $("fgAlert"),
+            err.message || "Failed to send password reset email.",
+          );
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Send reset link";
+        }
+      };
+
+      // 4. COMPLETE PASSWORD RECOVERY
+      $("rpForm").onsubmit = async (e) => {
+        e.preventDefault();
+        const pw = $("rpPw").value;
+        const pw2 = $("rpPw2").value;
+        setAlert($("rpAlert"), "");
+        let bad = null;
+
+        let m = "";
+        if (!pw) m = "Enter a new password.";
+        else if (pw.length < 6) m = "Password must be at least 6 characters.";
+        setErr($("rpPw"), $("rpPwE"), m);
+        if (m) bad = $("rpPw");
+
+        m = "";
+        if (!pw2) m = "Confirm your new password.";
+        else if (pw && pw !== pw2) m = "Passwords do not match.";
+        setErr($("rpPw2"), $("rpPw2E"), m);
+        if (m && !bad) bad = $("rpPw2");
+
+        if (bad) {
+          bad.focus();
+          return;
+        }
+
+        const btn = $("rpBtn");
+        btn.disabled = true;
+        btn.textContent = "Updating…";
+
+        try {
+          const sb = MandiAuth.getClient();
+          const { error } = await sb.auth.updateUser({ password: pw });
+          if (error) throw error;
+
+          setAlert(
+            $("rpAlert"),
+            "Password updated successfully! Redirecting to dashboard…",
+            true,
+          );
+          setTimeout(() => {
+            window.location.href = "index.html";
+          }, 900);
+        } catch (err) {
+          setAlert(
+            $("rpAlert"),
+            err.message ||
+              "Could not update password. Your reset link may have expired.",
+          );
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Update password";
+        }
+      };
+
+      // 5. GUEST LOGIN
+      $("guest").onclick = () => {
+        MandiAuth.enterGuestMode();
+        window.location.href = "index.html";
+      };
+
+      $("go").onclick = () => {
+        window.location.href = "index.html";
+      };
+
+      $("out").onclick = async () => {
+        await MandiAuth.logout(false);
+        switchView("formView");
+        $("pw").value = "";
+        $("id").focus();
+        note("You have been logged out.");
+      };
+
+      // 6. INITIALIZE SESSION & RECOVERY DETECTION
+      (async function init() {
+        const params = new URLSearchParams(window.location.search);
+        const hash = window.location.hash || "";
+
+        if (params.get("loggedOut") === "1") {
+          note("You have been logged out.");
+        }
+
+        try {
+          const sb = MandiAuth.getClient();
+          sb.auth.onAuthStateChange((event) => {
+            if (event === "PASSWORD_RECOVERY") {
+              switchView("resetView");
+              $("rpPw").focus();
+            }
+          });
+        } catch (err) {
+          setAlert($("alert"), err.message);
+          return;
+        }
+
+        if (
+          params.get("mode") === "reset" ||
+          hash.includes("type=recovery")
+        ) {
+          switchView("resetView");
+          $("rpPw").focus();
+          return;
+        }
+
+        if (params.get("mode") === "signup" || hash === "#signup") {
+          switchView("signupView");
+          $("suName").focus();
+          return;
+        }
+
+        try {
+          const auth = await MandiAuth.getAuthenticatedUser();
+          if (auth && auth.profile) {
+            showOk(
+              "Welcome, " + auth.profile.full_name + "!",
+              "Signed in as " + auth.profile.role + ".",
+            );
+          }
+        } catch {}
+      })();
+      });
+    </script>
+  </body>
+</html>

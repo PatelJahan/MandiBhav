@@ -1,0 +1,1170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>MandiBhav – Compare Mandis</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #faf6ee;
+        --card: #fffdf8;
+        --forest: #14532d;
+        --terra: #b4472b;
+        --mustard: #e9b949;
+        --sage: #b9cdb0;
+        --text: #1f2a1c;
+        --muted: #5b6554;
+        --line: #e4dac4;
+        --hi: #eaf3e0;
+        --r: 12px;
+        box-sizing: border-box;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: inherit;
+      }
+
+      html {
+        scroll-padding-top: env(safe-area-inset-top, 0px);
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font:
+          400 16px/1.5 "DM Sans",
+          system-ui,
+          sans-serif;
+      }
+
+      body.auth-pending {
+        visibility: hidden;
+      }
+
+      h1,
+      h2,
+      h3 {
+        font-family: "Fraunces", Georgia, serif;
+        font-weight: 600;
+        margin: 0;
+      }
+
+      .nav {
+        background: var(--forest);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 14px 24px;
+        flex-wrap: wrap;
+      }
+
+      .logo {
+        font:
+          700 22px "Fraunces",
+          Georgia,
+          serif;
+        margin-right: auto;
+      }
+
+      .nav a {
+        color: #fff;
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 15px;
+        padding-bottom: 3px;
+        border-bottom: 2px solid transparent;
+      }
+
+      .nav a.on {
+        border-color: var(--mustard);
+        font-weight: 700;
+      }
+
+      .nav .add {
+        border: 2px solid #fff;
+        padding: 7px 14px;
+        border-radius: var(--r);
+        font-weight: 700;
+        background: transparent;
+        color: #fff;
+        font-family: "DM Sans", sans-serif;
+        font-size: 14px;
+        cursor: pointer;
+      }
+
+      .user-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(255, 255, 255, 0.14);
+        color: #fff;
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 600;
+      }
+
+      .user-pill .role-tag {
+        background: var(--mustard);
+        color: var(--text);
+        padding: 2px 8px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .nav-logout {
+        border: 1px solid rgba(255, 255, 255, 0.55);
+        background: transparent;
+        color: #fff;
+        padding: 7px 12px;
+        border-radius: var(--r);
+        font: 600 14px "DM Sans", sans-serif;
+        cursor: pointer;
+      }
+
+      .sub {
+        background: var(--card);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .sub div {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 18px 16px;
+      }
+
+      .crumb {
+        font-size: 14px;
+        color: var(--muted);
+        margin-bottom: 4px;
+      }
+
+      .crumb a {
+        color: var(--forest);
+        font-weight: 700;
+      }
+
+      .sub h1 {
+        font-size: clamp(26px, 4vw, 36px);
+        line-height: 1.15;
+      }
+
+      .sub p {
+        margin: 4px 0 0;
+        color: var(--muted);
+      }
+
+      .lay {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 20px 16px 40px;
+        display: grid;
+        grid-template-columns: 270px 1fr;
+        gap: 22px;
+        align-items: start;
+      }
+
+      .side {
+        position: sticky;
+        top: 12px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 16px;
+      }
+
+      .side h2 {
+        font-size: 14px;
+        font-family: "DM Sans", sans-serif;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--muted);
+        margin: 0 0 8px;
+      }
+
+      .cl {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin-bottom: 16px;
+        max-height: 290px;
+        overflow-y: auto;
+      }
+
+      .ci {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        min-height: 44px;
+        padding: 8px 12px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: #fff;
+        font:
+          700 14px "DM Sans",
+          sans-serif;
+        color: var(--text);
+        cursor: pointer;
+        text-align: left;
+      }
+
+      .ci small {
+        margin-left: auto;
+        font-weight: 500;
+        color: var(--muted);
+      }
+
+      .ci[aria-pressed="true"] {
+        background: var(--forest);
+        color: #fff;
+        border-color: var(--forest);
+      }
+
+      .ci[aria-pressed="true"] small {
+        color: #dde9d6;
+      }
+
+      label,
+      .lbl {
+        display: block;
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 4px;
+      }
+
+      input[type="search"],
+      select {
+        width: 100%;
+        min-height: 44px;
+        padding: 8px 10px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: #fff;
+        font:
+          400 15px "DM Sans",
+          sans-serif;
+        color: var(--text);
+      }
+
+      .seg {
+        display: flex;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        overflow: hidden;
+        background: #fff;
+        margin-bottom: 16px;
+      }
+
+      .seg button {
+        flex: 1;
+        min-height: 44px;
+        border: 0;
+        border-left: 1px solid var(--line);
+        background: transparent;
+        font:
+          700 13px "DM Sans",
+          sans-serif;
+        color: var(--text);
+        cursor: pointer;
+      }
+
+      .seg button:first-child {
+        border-left: 0;
+      }
+
+      .seg button[aria-pressed="true"] {
+        background: var(--forest);
+        color: #fff;
+      }
+
+      :focus-visible {
+        outline: 3px solid #2563eb;
+        outline-offset: 2px;
+      }
+
+      .btn {
+        width: 100%;
+        min-height: 44px;
+        border: 1px solid var(--forest);
+        background: var(--card);
+        color: var(--forest);
+        padding: 8px 16px;
+        border-radius: 10px;
+        font:
+          700 15px "DM Sans",
+          sans-serif;
+        cursor: pointer;
+      }
+
+      .notice {
+        background: #f8e9c2;
+        color: #3b2f00;
+        border: 1px solid var(--line);
+        padding: 10px 14px;
+        border-radius: var(--r);
+        font-size: 14px;
+        margin-bottom: 16px;
+      }
+
+      .top {
+        display: grid;
+        grid-template-columns: 1.6fr 1fr;
+        gap: 14px;
+        margin-bottom: 16px;
+      }
+
+      .ticket {
+        position: relative;
+        background: var(--forest);
+        color: #fff;
+        border-radius: 16px;
+        padding: 22px 20px;
+        overflow: hidden;
+        grid-row: span 2;
+      }
+
+      .ribbon {
+        position: absolute;
+        top: 14px;
+        right: -34px;
+        background: var(--terra);
+        color: #fff;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        padding: 5px 40px;
+        transform: rotate(35deg);
+      }
+
+      .k {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .ticket .k {
+        color: #dde9d6;
+        max-width: 80%;
+      }
+
+      .big {
+        font:
+          700 44px/1.1 "Fraunces",
+          Georgia,
+          serif;
+        margin: 10px 0 4px;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .big small {
+        font:
+          500 14px "DM Sans",
+          sans-serif;
+        opacity: 0.85;
+      }
+
+      .m {
+        font-size: 14px;
+        color: var(--muted);
+      }
+
+      .ticket .m {
+        color: #dde9d6;
+      }
+
+      .panel {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 16px;
+      }
+
+      .mini {
+        font:
+          700 28px/1.1 "Fraunces",
+          Georgia,
+          serif;
+        margin: 6px 0 2px;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .panel h2 {
+        font-size: 22px;
+        margin-bottom: 2px;
+      }
+
+      .rowc {
+        display: grid;
+        grid-template-columns: 30px 1fr 130px;
+        gap: 6px 12px;
+        align-items: center;
+        padding: 14px 0;
+        border-top: 1px solid var(--line);
+      }
+
+      .rowc:first-of-type {
+        margin-top: 10px;
+      }
+
+      .rowc.first {
+        background: var(--hi);
+        margin-left: -16px;
+        margin-right: -16px;
+        padding-left: 16px;
+        padding-right: 16px;
+        box-shadow: inset 5px 0 0 var(--forest);
+      }
+
+      .rank {
+        font:
+          700 20px "Fraunces",
+          serif;
+        color: var(--muted);
+        grid-row: span 2;
+      }
+
+      .nm {
+        font-weight: 700;
+        line-height: 1.25;
+      }
+
+      .loc {
+        font-size: 13px;
+        color: var(--muted);
+        font-weight: 400;
+      }
+
+      .val {
+        text-align: right;
+        grid-row: span 2;
+      }
+
+      .val b {
+        font:
+          700 20px "Fraunces",
+          serif;
+        display: block;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .val span {
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .track {
+        grid-column: 2;
+        background: #efe7d4;
+        border-radius: 8px;
+        height: 22px;
+        overflow: hidden;
+      }
+
+      .fill {
+        height: 100%;
+        background: var(--sage);
+        border-radius: 8px;
+        transition: width 0.35s;
+      }
+
+      .first .fill {
+        background: var(--forest);
+      }
+
+      .low .fill {
+        background: var(--mustard);
+      }
+
+      .tg {
+        display: inline-block;
+        font-size: 11px;
+        font-weight: 700;
+        padding: 2px 8px;
+        border-radius: 999px;
+        margin-left: 6px;
+        vertical-align: middle;
+      }
+
+      .tg.h {
+        background: var(--terra);
+        color: #fff;
+      }
+
+      .tg.l {
+        background: #fff;
+        border: 1.5px solid var(--text);
+      }
+
+      .tg.src {
+        background: #efe7d4;
+        color: #4f442a;
+      }
+
+      .tg.live {
+        background: var(--forest);
+        color: #fff;
+      }
+
+      .warn {
+        font-size: 13px;
+        color: #8a3417;
+        margin-top: 2px;
+        font-weight: 400;
+      }
+
+      .h2h,
+      .trend-box {
+        margin-top: 16px;
+      }
+
+      .h2h .pick {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        gap: 10px;
+        align-items: end;
+        margin: 12px 0;
+      }
+
+      .vs {
+        font:
+          700 18px "Fraunces",
+          serif;
+        padding-bottom: 10px;
+        color: var(--muted);
+      }
+
+      .res {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+
+      .res > div {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 12px;
+        background: #fff;
+      }
+
+      .res > div.w {
+        border: 2px solid var(--forest);
+        background: var(--hi);
+      }
+
+      .res b {
+        font:
+          700 24px "Fraunces",
+          serif;
+        display: block;
+      }
+
+      .verdict {
+        margin-top: 10px;
+        font-weight: 700;
+      }
+
+      .empty {
+        text-align: center;
+        padding: 36px 12px;
+      }
+
+      .empty .ic {
+        font-size: 40px;
+      }
+
+      .foot {
+        margin-top: 18px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      @media (max-width: 900px) {
+        .lay {
+          grid-template-columns: 1fr;
+        }
+
+        .side {
+          position: static;
+        }
+
+        .cl {
+          flex-direction: row;
+          flex-wrap: wrap;
+          max-height: none;
+        }
+
+        .ci {
+          width: auto;
+          flex: 1;
+          min-width: 130px;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .nav {
+          padding: 12px 14px;
+          gap: 10px;
+        }
+
+        .logo {
+          width: 100%;
+        }
+
+        .top {
+          grid-template-columns: 1fr;
+        }
+
+        .ticket {
+          grid-row: auto;
+        }
+
+        .big {
+          font-size: 36px;
+        }
+
+        .rowc {
+          grid-template-columns: 26px 1fr auto;
+        }
+
+        .h2h .pick {
+          grid-template-columns: 1fr;
+        }
+
+        .vs {
+          display: none;
+        }
+
+        .res {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+    <link rel="stylesheet" href="theme.css" />
+  </head>
+
+  <body class="auth-pending">
+    <header class="nav" id="mainNav">
+      <div class="nav-inner">
+        <a href="index.html" class="logo" aria-label="MandiBhav Home">
+          <span class="logo-mark" aria-hidden="true">🌾</span>
+          <span class="logo-copy">
+            <span class="logo-text">MandiBhav</span>
+            <span class="logo-sub"><span class="live-dot"></span>India Mandi Desk</span>
+          </span>
+        </a>
+        <button
+          type="button"
+          class="nav-toggle"
+          id="navToggle"
+          aria-expanded="false"
+          aria-controls="navMenu"
+          aria-label="Toggle navigation"
+        >
+          ☰
+        </button>
+        <div class="nav-menu" id="navMenu">
+          <nav class="nav-links" aria-label="Primary">
+            <a href="index.html">Dashboard</a>
+            <a href="compare.html" class="on" aria-current="page">Compare</a>
+            <a href="index.html?open=directory">
+              Mandis <span class="nav-badge" id="dirCount">4,109</span>
+            </a>
+            <a href="index.html?open=sync">↻ Live Sync</a>
+          </nav>
+          <div class="nav-actions">
+            <button type="button" class="add" id="addBtn">+ Add record</button>
+            <span class="user-pill" id="userPill">
+              <span id="userName">Loading…</span>
+              <span class="role-tag" id="userRole">…</span>
+            </span>
+            <button type="button" class="nav-logout" id="logoutBtn">Log out</button>
+          </div>
+        </div>
+      </div>
+    </header>
+    <div class="sub">
+      <div>
+        <div class="crumb"><a href="index.html">← Dashboard</a> / Compare</div>
+        <h1>Compare mandis for one crop</h1>
+        <p id="roleSub">
+          Ranked by reported price, with price spread trends and head-to-head
+          comparison.
+        </p>
+      </div>
+    </div>
+    <div class="lay">
+      <aside class="side" aria-label="Comparison settings">
+        <label for="cat">Category</label>
+        <select id="cat" style="margin-bottom: 12px"></select>
+        <h2>Crop</h2>
+        <input
+          id="cropSearch"
+          type="search"
+          placeholder="Filter produces…"
+          style="margin-bottom: 8px"
+        />
+        <div class="cl" id="cl"></div>
+        <label for="st">State</label>
+        <select id="st" style="margin-bottom: 12px"></select>
+        <label for="dt">District</label>
+        <select id="dt" style="margin-bottom: 16px"></select>
+        <span class="lbl" id="ml">Compare by</span>
+        <div class="seg" role="group" aria-labelledby="ml">
+          <button data-m="modal" aria-pressed="true">Modal</button
+          ><button data-m="min" aria-pressed="false">Min</button
+          ><button data-m="max" aria-pressed="false">Max</button>
+        </div>
+        <button class="btn" id="clr" type="button">Clear</button>
+      </aside>
+      <section>
+        <div class="notice" role="note" id="compareNotice">
+          <strong>Source transparency:</strong> Live Agmarknet rows and
+          demonstration reference rows are clearly badged below.
+        </div>
+        <div id="out" aria-live="polite"></div>
+        <p class="foot">
+          A higher price does not guarantee higher earnings after transport,
+          fees and quality differences. All prices are INR per quintal.
+        </p>
+      </section>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-client.js"></script>
+    <script>
+      const CATEGORIES = [
+        "All",
+        "Vegetables",
+        "Fruits",
+        "Grains",
+        "Pulses",
+        "Spices",
+        "Oilseeds & Cash Crops",
+        "Other",
+      ];
+
+      let cropRecords = [];
+      let facets = {
+        total_live: 0,
+        total_demo: 0,
+        categories: [],
+        crops: [],
+        states: [],
+        districts: [],
+      };
+      let includeDemo = false;
+      let demoChecked = false;
+      let authState = null;
+
+      const S = { cat: "All", crop: "", cropFilter: "", st: "All", dt: "All", m: "modal", a: 0, b: 1 };
+      const $ = (id) => document.getElementById(id);
+      const fmt = (n) => "₹" + Number(n).toLocaleString("en-IN");
+      const fd = (s) =>
+        new Date(s + "T00:00:00").toLocaleDateString("en-IN", {
+          day: "numeric",
+          month: "short",
+          year: "numeric",
+        });
+      const age = (s) =>
+        Math.max(0, Math.round((Date.now() - new Date(s + "T00:00:00").getTime()) / 864e5));
+      const em = { Tomato: "🍅", Onion: "🧅", Potato: "🥔", Wheat: "🌾" };
+      const MN = { modal: "Modal", min: "Minimum", max: "Maximum" };
+
+      function cropEmoji(name) {
+        const f = (facets.crops || []).find((c) => c.crop === name);
+        return (f && f.emoji) || em[name] || "🌱";
+      }
+
+      function esc(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function renderCropList() {
+        const q = S.cropFilter.trim().toLowerCase();
+        const cropsList = (facets.crops || []).filter(
+          (c) => !q || c.crop.toLowerCase().includes(q),
+        );
+        $("cl").innerHTML = cropsList.length
+          ? cropsList
+              .map(
+                (c) =>
+                  `<button class="ci" data-c="${esc(c.crop)}" aria-pressed="${S.crop === c.crop}"><span>${esc(c.emoji || "🌱")}</span>${esc(c.crop)}<small>${c.cnt} mandis</small></button>`,
+              )
+              .join("")
+          : `<p class="m">No matching produces.</p>`;
+      }
+
+      function populateSidebar() {
+        const catCounts = new Map(
+          (facets.categories || []).map((c) => [c.category, c.cnt]),
+        );
+        $("cat").innerHTML = CATEGORIES.map((c) => {
+          const cnt = c === "All" ? null : catCounts.get(c) || 0;
+          return `<option value="${esc(c)}">${c === "All" ? "All categories" : `${esc(c)}${cnt ? ` (${cnt})` : ""}`}</option>`;
+        }).join("");
+        $("cat").value = CATEGORIES.includes(S.cat) ? S.cat : "All";
+
+        const allCrops = facets.crops || [];
+        if (!S.crop || !allCrops.some((c) => c.crop === S.crop)) {
+          const multiCrop = allCrops.find((c) => c.cnt >= 2) || allCrops[0];
+          S.crop = multiCrop ? multiCrop.crop : "";
+        }
+
+        renderCropList();
+
+        const states = ["All", ...(facets.states || [])];
+        $("st").innerHTML = states
+          .map(
+            (s) =>
+              `<option value="${esc(s)}">${s === "All" ? "All states" : esc(s)}</option>`,
+          )
+          .join("");
+        $("st").value = states.includes(S.st) ? S.st : "All";
+        S.st = $("st").value;
+
+        const districts = ["All", ...(facets.districts || [])];
+        $("dt").innerHTML = districts
+          .map(
+            (d) =>
+              `<option value="${esc(d)}">${d === "All" ? "All districts" : esc(d)}</option>`,
+          )
+          .join("");
+        $("dt").value = districts.includes(S.dt) ? S.dt : "All";
+        S.dt = $("dt").value;
+      }
+
+      async function loadFacets() {
+        const sb = MandiAuth.getClient();
+        const { data, error } = await sb.rpc("get_mandi_facets", {
+          p_include_demo: includeDemo,
+          p_category: S.cat,
+          p_state: S.st,
+        });
+        if (!error && data) {
+          if (!demoChecked) {
+            demoChecked = true;
+            if ((data.total_live || 0) === 0 && !includeDemo) {
+              includeDemo = true;
+              return loadFacets();
+            }
+          }
+          facets = data;
+        }
+        populateSidebar();
+      }
+
+      async function loadCropComparison() {
+        if (!S.crop) {
+          cropRecords = [];
+          render();
+          return;
+        }
+
+        const sb = MandiAuth.getClient();
+        const sortCol =
+          S.m === "min" ? "min_price" : S.m === "max" ? "max_price" : "modal_price";
+
+        let query = sb
+          .from("mandi_prices")
+          .select("crop, category, mandi, state, district, variety, min_price, max_price, modal_price, reported_date, is_demo, source")
+          .eq("crop", S.crop)
+          .order(sortCol, { ascending: false })
+          .limit(500);
+
+        if (!includeDemo) {
+          query = query.eq("is_demo", false);
+        }
+        if (S.st !== "All") {
+          query = query.eq("state", S.st);
+        }
+        if (S.dt !== "All") {
+          query = query.eq("district", S.dt);
+        }
+
+        const { data, error } = await query;
+        if (error) {
+          cropRecords = [];
+        } else {
+          cropRecords = (data || []).map((row) => ({
+            crop: row.crop,
+            category: row.category || "Vegetables",
+            mandi: row.mandi,
+            state: row.state,
+            district: row.district,
+            variety: row.variety || "FAQ",
+            min: row.min_price,
+            max: row.max_price,
+            modal: row.modal_price,
+            date: row.reported_date,
+            isDemo: !!row.is_demo,
+            source: row.source || (row.is_demo ? "Demonstration Data" : "Community"),
+          }));
+        }
+        render();
+      }
+
+      function buildTrendSvg(records, key) {
+        const byDate = [...records].sort((a, b) => a.date.localeCompare(b.date));
+        if (byDate.length < 2) return "";
+        const w = 620;
+        const h = 150;
+        const padL = 58;
+        const padR = 20;
+        const padT = 18;
+        const padB = 28;
+        const vals = byDate.map((r) => r[key]);
+        const minV = Math.min(...vals);
+        const maxV = Math.max(...vals);
+        const span = Math.max(1, maxV - minV);
+        const pw = w - padL - padR;
+        const ph = h - padT - padB;
+
+        const pts = byDate.map((r, i) => {
+          const x = padL + (i / (byDate.length - 1)) * pw;
+          const y = padT + ph - ((r[key] - minV) / span) * ph;
+          return { x, y, r };
+        });
+
+        const poly = pts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
+        let svg = `<section class="panel trend-box"><h2>Price trend across reporting dates</h2><div class="m">${MN[key]} price timeline (${fmt(minV)} – ${fmt(maxV)})</div>`;
+        svg += `<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;margin-top:10px" role="img" aria-label="Price trend line chart">`;
+        svg += `<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + ph}" stroke="#d9cdb2"/>`;
+        svg += `<line x1="${padL}" y1="${padT + ph}" x2="${w - padR}" y2="${padT + ph}" stroke="#d9cdb2"/>`;
+        svg += `<text x="${padL - 6}" y="${padT + 8}" text-anchor="end" font-size="11" fill="#5b6554">${fmt(maxV)}</text>`;
+        svg += `<text x="${padL - 6}" y="${padT + ph}" text-anchor="end" font-size="11" fill="#5b6554">${fmt(minV)}</text>`;
+        svg += `<polyline fill="none" stroke="#14532d" stroke-width="3" points="${poly}"/>`;
+        pts.forEach((p, idx) => {
+          svg += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.5" fill="#b4472b"/>`;
+          if (idx === 0 || idx === pts.length - 1) {
+            svg += `<text x="${p.x.toFixed(1)}" y="${h - 6}" text-anchor="${idx === 0 ? "start" : "end"}" font-size="11" fill="#5b6554">${fd(p.r.date)}</text>`;
+          }
+        });
+        svg += `</svg></section>`;
+        return svg;
+      }
+
+      function render() {
+        document
+          .querySelectorAll(".ci")
+          .forEach((b) =>
+            b.setAttribute("aria-pressed", b.dataset.c === S.crop),
+          );
+        document
+          .querySelectorAll(".seg button")
+          .forEach((b) => b.setAttribute("aria-pressed", b.dataset.m === S.m));
+        if (!S.crop) {
+          $("out").innerHTML =
+            `<div class="panel empty"><div class="ic">🌱</div><p><strong>Choose a crop to compare prices.</strong><br>Pick a crop from the list.</p></div>`;
+          return;
+        }
+        const k = S.m;
+        const r = [...cropRecords].sort((a, b) => b[k] - a[k]);
+        if (r.length < 2) {
+          $("out").innerHTML =
+            `<div class="panel empty"><div class="ic">🔍</div><p><strong>${r.length === 1 ? "Only 1 mandi record found for " + esc(S.crop) + "." : "No comparable records are available for this selection."}</strong><br>At least two mandis are needed for ranking. ${r.length === 1 ? `(${esc(r[0].mandi)}: ${fmt(r[0][k])}/qtl)` : "Try clearing the state or district filter."}</p></div>`;
+          return;
+        }
+        const hi = r[0],
+          lo = r[r.length - 1],
+          mx = hi[k],
+          diff = hi[k] - lo[k],
+          avg = Math.round(r.reduce((s, d) => s + d[k], 0) / r.length);
+        if (S.a >= r.length) S.a = 0;
+        if (S.b >= r.length || S.b === S.a) S.b = S.a === 0 ? 1 : 0;
+        let h = `<div class="top"><div class="ticket"><span class="ribbon">Highest</span><div class="k">Highest reported ${MN[k].toLowerCase()} price in the current results</div><div class="big">${fmt(hi[k])} <small>INR/quintal</small></div><div class="m"><b>${esc(hi.mandi)}</b><br>${esc(hi.district)}, ${esc(hi.state)}<br>Reported on ${fd(hi.date)}</div></div>
+ <div class="panel"><div class="k">Price gap (highest − lowest)</div><div class="mini">${fmt(diff)}</div><div class="m">${lo[k] > 0 ? Math.round((diff / lo[k]) * 100) : 0}% above the lowest</div></div>
+ <div class="panel"><div class="k">Average of ${r.length} mandis</div><div class="mini">${fmt(avg)}</div><div class="m">Lowest: ${esc(lo.mandi.replace(" Sample Mandi", ""))} ${fmt(lo[k])}</div></div></div>`;
+
+        h += `<section class="panel"><h2>${cropEmoji(S.crop)} ${esc(S.crop)}: ranking</h2><div class="m">By ${MN[k].toLowerCase()} price · range shown under each mandi</div>`;
+        r.forEach((d, i) => {
+          const a = age(d.date),
+            w = Math.max(4, Math.round((d[k] / mx) * 100));
+          const srcTag = d.isDemo
+            ? '<span class="tg src">Demo Ref</span>'
+            : d.source && d.source.includes("Agmarknet")
+              ? '<span class="tg live">Live Agmarknet</span>'
+              : '<span class="tg src">Community</span>';
+          h += `<div class="rowc ${i === 0 ? "first" : ""} ${i === r.length - 1 ? "low" : ""}" style="--i:${i}"><div class="rank">${i + 1}</div>
+  <div><div class="nm">${esc(d.mandi)}${srcTag}${i === 0 ? '<span class="tg h">▲ Highest</span>' : ""}${i === r.length - 1 ? '<span class="tg l">▼ Lowest</span>' : ""}</div><div class="loc">${esc(d.district)}, ${esc(d.state)} · Variety ${esc(d.variety)} · Range ${fmt(d.min)}–${fmt(d.max)} · Reported on ${fd(d.date)}</div>${a > 7 ? `<div class="warn">⚠ ${a} days old. Check the reporting date before making a selling decision.</div>` : ""}</div>
+  <div class="val"><b>${fmt(d[k])}</b><span>${i === 0 ? "Top price" : "−" + fmt(hi[k] - d[k]) + " vs highest"}</span></div>
+  <div class="track" role="img" aria-label="${esc(d.mandi)}: ${w}% of the highest"><div class="fill" style="width:${w}%"></div></div></div>`;
+        });
+        h += `</section>`;
+
+        h += buildTrendSvg(r, k);
+
+        const opt = (i) =>
+          r
+            .map(
+              (d, j) =>
+                `<option value="${j}" ${j === i ? "selected" : ""}>${esc(d.mandi)} (${esc(d.state)})</option>`,
+            )
+            .join("");
+        const A = r[S.a],
+          B = r[S.b],
+          dd = A[k] - B[k],
+          win = dd >= 0 ? A : B;
+        h += `<section class="panel h2h"><h2>Head-to-head</h2><div class="m">Pick any two mandis to compare directly</div>
+ <div class="pick"><div><label for="ha">Mandi A</label><select id="ha">${opt(S.a)}</select></div><div class="vs">vs</div><div><label for="hb">Mandi B</label><select id="hb">${opt(S.b)}</select></div></div>
+ <div class="res"><div class="${A === win && dd !== 0 ? "w" : ""}"><span class="m">${esc(A.mandi)}</span><b>${fmt(A[k])}</b><span class="m">Reported on ${fd(A.date)}</span></div><div class="${B === win && dd !== 0 ? "w" : ""}"><span class="m">${esc(B.mandi)}</span><b>${fmt(B[k])}</b><span class="m">Reported on ${fd(B.date)}</span></div></div>
+ <div class="verdict">${dd === 0 ? "Both report the same " + MN[k].toLowerCase() + " price." : esc(win.mandi) + " reports " + fmt(Math.abs(dd)) + " more per quintal."} Transport, fees and quality may change what you earn.</div></section>`;
+        $("out").innerHTML = h;
+        $("ha").onchange = (e) => {
+          S.a = +e.target.value;
+          render();
+        };
+        $("hb").onchange = (e) => {
+          S.b = +e.target.value;
+          render();
+        };
+      }
+
+      $("cat").onchange = async (e) => {
+        S.cat = e.target.value;
+        S.a = 0;
+        S.b = 1;
+        await loadFacets();
+        await loadCropComparison();
+      };
+      $("cropSearch").oninput = (e) => {
+        S.cropFilter = e.target.value;
+        renderCropList();
+      };
+      $("cl").onclick = async (e) => {
+        const b = e.target.closest(".ci");
+        if (b) {
+          S.crop = b.dataset.c;
+          S.a = 0;
+          S.b = 1;
+          await loadCropComparison();
+        }
+      };
+      $("st").onchange = async (e) => {
+        S.st = e.target.value;
+        S.dt = "All";
+        S.a = 0;
+        S.b = 1;
+        await loadFacets();
+        await loadCropComparison();
+      };
+      $("dt").onchange = async (e) => {
+        S.dt = e.target.value;
+        S.a = 0;
+        S.b = 1;
+        await loadCropComparison();
+      };
+      document.querySelector(".seg").onclick = (e) => {
+        const b = e.target.closest("button");
+        if (b) {
+          S.m = b.dataset.m;
+          render();
+        }
+      };
+      $("clr").onclick = async () => {
+        S.cat = "All";
+        S.cropFilter = "";
+        $("cropSearch").value = "";
+        S.st = "All";
+        S.dt = "All";
+        S.m = "modal";
+        S.a = 0;
+        S.b = 1;
+        await loadFacets();
+        await loadCropComparison();
+      };
+      $("addBtn").onclick = () => {
+        if (!authState || authState.isGuest) {
+          if (
+            confirm(
+              "Adding price records requires a registered MandiBhav account. Go to the login page now?",
+            )
+          ) {
+            MandiAuth.exitGuestMode();
+            window.location.href = "login.html";
+          }
+          return;
+        }
+        window.location.href = "index.html";
+      };
+      window.addEventListener("scroll", () => {
+        const nav = $("mainNav");
+        if (nav) nav.classList.toggle("scrolled", window.scrollY > 8);
+      });
+
+      if ($("navToggle") && $("mainNav")) {
+        $("navToggle").onclick = () => {
+          const open = $("mainNav").classList.toggle("open");
+          $("navToggle").setAttribute("aria-expanded", String(open));
+        };
+        $("navMenu").onclick = (e) => {
+          if (e.target.closest("a, button") && window.innerWidth <= 1020) {
+            $("mainNav").classList.remove("open");
+            $("navToggle").setAttribute("aria-expanded", "false");
+          }
+        };
+      }
+
+      $("logoutBtn").onclick = () => MandiAuth.logout(true);
+
+      (async function bootstrap() {
+        const state = await MandiAuth.requireAuthOrGuest();
+        if (!state) return;
+        authState = state;
+        window.MandiSession = state;
+
+        $("userName").textContent = "👤 " + state.profile.full_name;
+        $("userRole").textContent = state.profile.role;
+        $("logoutBtn").textContent = state.isGuest ? "Log in" : "Log out";
+
+        if (state.isGuest) {
+          $("compareNotice").innerHTML =
+            `<strong>Guest preview mode:</strong> Viewing live Agmarknet & public reference data. <a href="login.html" style="color:var(--forest);font-weight:700">Log in or create an account</a> to submit mandi prices.`;
+        } else {
+          $("roleSub").textContent =
+            state.profile.role +
+            " comparison view — ranked by reported price, with date trends and head-to-head check.";
+        }
+
+        const params = new URLSearchParams(window.location.search);
+        const paramCrop = params.get("crop");
+        if (paramCrop) S.crop = paramCrop;
+
+        document.body.classList.remove("auth-pending");
+        const sb = MandiAuth.getClient();
+        const [, dirFacetsRes] = await Promise.all([
+          loadFacets(),
+          sb.rpc("get_directory_facets", { p_region: "All", p_state: "All" }),
+        ]);
+        if (!dirFacetsRes.error && dirFacetsRes.data && $("dirCount")) {
+          $("dirCount").textContent = Number(
+            dirFacetsRes.data.total_mandis || 0,
+          ).toLocaleString("en-IN");
+        }
+        await loadCropComparison();
+      })();
+    </script>
+  </body>
+</html>
